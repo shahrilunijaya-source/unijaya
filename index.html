@@ -1074,7 +1074,7 @@
             </div>
             <div>
               <div style="font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--slate);margin-bottom:4px;" data-en="Email" data-ms="E-mel">E-mel</div>
-              <a href="mailto:info@unijaya.com.my" style="font-size:15px;color:var(--navy);text-decoration:none;font-weight:500;">info@unijaya.com.my</a>
+              <a href="mailto:info@unijaya.com" style="font-size:15px;color:var(--navy);text-decoration:none;font-weight:500;">info@unijaya.com</a>
             </div>
           </div>
 
@@ -1102,7 +1102,7 @@
 
       <!-- Right: Form -->
       <div class="reveal d1 stripe-shadow" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:36px;">
-        <form id="contact-form" action="mailto:info@unijaya.com.my" method="post" enctype="text/plain" novalidate>
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="post" novalidate>
           <div class="contact-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
             <div>
               <label class="form-label" for="cf-name" data-en="Full Name *" data-ms="Nama Penuh *">Nama Penuh *</label>
@@ -1326,12 +1326,14 @@
   try { initLang = localStorage.getItem(LANG_KEY) || 'ms'; } catch (e) {}
   if (initLang === 'en') applyLang('en');
 
-  // 3b. Contact form handler
+  // 3b. Contact form handler — Web3Forms (silent send)
   const cfForm = document.getElementById('contact-form');
   if (cfForm) {
-    cfForm.addEventListener('submit', (e) => {
+    const WEB3FORMS_KEY = 'd3be99df-9bfd-4316-83e4-9fb69c13a77d';
+    cfForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const status = document.getElementById('cf-status');
+      const submitBtn = cfForm.querySelector('button[type="submit"]');
       const data = {
         name: cfForm.name.value.trim(),
         email: cfForm.email.value.trim(),
@@ -1341,35 +1343,75 @@
         message: cfForm.message.value.trim(),
       };
       const isEN = document.documentElement.lang === 'en';
-      if (!data.name || !data.email || !data.subject || !data.message) {
+      const showStatus = (type, text) => {
         status.style.display = 'block';
-        status.style.background = 'rgba(204,0,0,0.08)';
-        status.style.color = 'var(--red)';
-        status.style.border = '1px solid rgba(204,0,0,0.2)';
-        status.textContent = isEN
+        if (type === 'error') {
+          status.style.background = 'rgba(204,0,0,0.08)';
+          status.style.color = 'var(--red)';
+          status.style.border = '1px solid rgba(204,0,0,0.2)';
+        } else if (type === 'info') {
+          status.style.background = 'rgba(0,0,0,0.04)';
+          status.style.color = 'var(--navy)';
+          status.style.border = '1px solid rgba(0,0,0,0.08)';
+        } else {
+          status.style.background = 'rgba(21,190,83,0.12)';
+          status.style.color = '#108c3d';
+          status.style.border = '1px solid rgba(21,190,83,0.3)';
+        }
+        status.textContent = text;
+      };
+      if (!data.name || !data.email || !data.subject || !data.message) {
+        showStatus('error', isEN
           ? 'Please fill in all required fields (*).'
-          : 'Sila isi semua ruangan wajib (*).';
+          : 'Sila isi semua ruangan wajib (*).');
         return;
       }
-      const body =
-        'Nama: ' + data.name + '\n' +
-        'E-mel: ' + data.email + '\n' +
-        'Telefon: ' + data.phone + '\n' +
-        'Agensi: ' + data.agency + '\n' +
-        'Tajuk: ' + data.subject + '\n\n' +
-        data.message;
-      const mailto = 'mailto:info@unijaya.com.my'
-        + '?subject=' + encodeURIComponent('[Website] ' + data.subject + ' — ' + data.name)
-        + '&body=' + encodeURIComponent(body);
-      window.location.href = mailto;
 
-      status.style.display = 'block';
-      status.style.background = 'rgba(21,190,83,0.12)';
-      status.style.color = '#108c3d';
-      status.style.border = '1px solid rgba(21,190,83,0.3)';
-      status.textContent = isEN
-        ? 'Thanks — your email client has been opened with the message ready. We reply within 1 working day.'
-        : 'Terima kasih — klien e-mel anda telah dibuka dengan mesej siap. Kami akan membalas dalam 1 hari bekerja.';
+      const payload = {
+        access_key: WEB3FORMS_KEY,
+        subject: '[Website] ' + data.subject + ' — ' + data.name,
+        from_name: data.name,
+        replyto: data.email,
+        cc: 'info@unijaya.com',
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        agency: data.agency,
+        enquiry_subject: data.subject,
+        message: data.message,
+        botcheck: '',
+      };
+
+      submitBtn.disabled = true;
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.textContent = isEN ? 'Sending…' : 'Menghantar…';
+      showStatus('info', isEN ? 'Sending your message…' : 'Menghantar mesej anda…');
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          showStatus('success', isEN
+            ? 'Thanks — your message has been sent. We reply within 1 working day.'
+            : 'Terima kasih — mesej anda telah dihantar. Kami akan membalas dalam 1 hari bekerja.');
+          cfForm.reset();
+        } else {
+          showStatus('error', isEN
+            ? 'Sorry — could not send. Please try again or email info@unijaya.com directly.'
+            : 'Maaf — mesej gagal dihantar. Sila cuba lagi atau hubungi info@unijaya.com secara terus.');
+        }
+      } catch (err) {
+        showStatus('error', isEN
+          ? 'Network error — please check your connection and try again.'
+          : 'Ralat rangkaian — sila semak sambungan anda dan cuba lagi.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
     });
   }
 
