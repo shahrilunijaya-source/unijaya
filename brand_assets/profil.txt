@@ -1,0 +1,326 @@
+PROFIL SYARIKAT                                                                                          SULIT / CONFIDENTIAL
+
+                                                                                                                Dokumen Tender Rasmi
+                                                                                                                                            2026
+
+COMPANY PROFILE
+
+Membina Sistem
+Yang Membina Malaysia
+
+23 tahun ketabahan, 53 pakar tempatan, dan lebih 15 sistem nasional yang menggerakkan kerajaan Malaysia
+setiap hari.
+
+DISEDIAKAN UNTUK
+
+Kementerian Pertanian dan Keterjaminan Makanan (KPKM)
+
+                                                                                                         01 / 14
+PROFIL SYARIKAT                                                                                        23                                                  Siapa Kami
+
+ Siapa Kami                                                                                                   TAHUN            53
+                                                                                                          Ditubuhkan 2003
+  Pakar tempatan, rekod prestasi nasional                                                                                    PAKAR TEMPATAN
+                                                                                                       15+                   Sepenuh masa, dalaman
+  Syarikat kami ialah sebuah syarikat teknologi maklumat tempatan yang telah beroperasi sejak tahun
+  2003. Selama 23 tahun, kami telah membantu kerajaan Malaysia mendigitalkan perkhidmatan teras      SISTEM NASIONAL         RM1J
+  yang menyentuh kehidupan jutaan rakyat setiap hari.                                                    Aktif & beroperasi
+  Kami bukan vendor antarabangsa yang baru sampai. Kami pasukan tempatan yang memahami cara                                  MODAL BERBAYAR
+  kementerian bekerja, cara peraturan ditulis, dan cara rakyat Malaysia menggunakan sistem awam.                                   Kewangan stabil
+  Setiap baris kod ditulis di Kuala Lumpur, oleh bakat tempatan, untuk negara kita sendiri.
+  Kekuatan kami terletak pada gabungan tiga perkara: keupayaan teknikal moden (AI, cloud, mobile,
+  analitik), kefahaman tadbir urus sektor awam (PPrISA, MyMRA, ISO 27001, JDN), dan komitmen jangka
+  panjang kepada setiap kementerian yang mempercayai kami.
+
+ANALOGI               Bayangkan vendor IT seperti tukang rumah. Sesetengah datang, siapkan kerja, lalu hilang. Kami pula seperti tukang yang tinggal sekampung dengan anda, siap rumah, masih
+                      ada di sebelah, masih boleh dipanggil bila paip bocor 5 tahun kemudian.
+
+AgroTrade 2.0 · KPKM  Muka Surat 02 / 14                                                                                     SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                                                   Kekuatan Utama
+
+ Empat Tonggak Kekuatan
+
+  Kenapa kementerian terus memilih kami sejak 2003
+
+                      STATUS KEWANGAN                                                                                REKOD PRESTASI
+
+1                     Kukuh, Mampan, Tanpa Gangguan                                                               2  23 Tahun Membina Malaysia
+
+                      Modal berbayar RM1 juta dengan kemudahan kredit yang mantap. Kami tidak                        Lebih 15 sistem berskala nasional aktif beroperasi merentasi MOF, KDN, KKM,
+                      bergantung pada bayaran mobilisasi kerajaan untuk memulakan kerja, projek                      KLN, MITI, JKDM, JPM, KUSKOP, KPT, MOHE, JAKIM dan agensi-agensi lain. Setiap
+                      bermula serta-merta sebaik Surat Tawaran diterima. Tiada risiko kewangan                       sistem masih disokong, masih beroperasi, masih dipercayai, bukan projek
+                      yang menjejaskan jadual.                                                                       sekali siap, lalu hilang.
+
+                      LOCALIZATION                                                                                   KOMITMEN PENYAMPAIAN
+
+3                     100% Bakat Tempatan                                                                         4  Kawalan Penuh, Tiada Alasan
+
+                      Semua 53 ahli pasukan adalah rakyat Malaysia, bekerja di Kuala Lumpur.                         Kami mengawal sepenuhnya penyampaian hasil dan sumber projek, tidak
+                      Setiap baris kod, setiap diagram, setiap dokumentasi dihasilkan secara                         bergantung pada sub-kontraktor luar untuk kerja teras. Setiap milestone,
+                      dalaman. Selaras dengan aspirasi kerajaan untuk memperkasa industri                            setiap dokumen, setiap baris kod adalah tanggungjawab pasukan dalaman
+                      teknologi tempatan dan mengurangkan kebergantungan asing.                                      kami. Itulah sebabnya kami berani jamin masa dan kualiti.
+
+AgroTrade 2.0 · KPKM                                                                          Muka Surat 03 / 14                                  SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                                         Keupayaan Teknologi
+
+ Lapan Bidang Kepakaran
+
+  Satu pasukan, semua disiplin yang projek moden perlukan
+
+                                                                     Kekuatan kami bukan terletak pada satu kepakaran tunggal, tetapi pada integrasi merentas
+                                                                     lapan disiplin dalam satu pasukan. Inilah yang membezakan kami daripada vendor yang hanya
+                                                                     boleh kod, atau hanya boleh konsultasi.
+
+                      QA Test       AI
+
+                                                                                         AI & ML                 Business App
+
+                                                                                         Vertex AI, Gemini, RAG  CRM, ERP, workflow
+
+Security                                                   Business                      Mobile App              Software Eng
+ Cloud                                                      Mobile
+                                                                                         iOS, Android, Flutter   Laravel, .NET, Node
+
+                      SYARIKAT                                                           Data Analytics          Cloud & Infra
+
+                          8 BIDANG                                                       Power BI, Tableau       AWS, GCP, MyGOV*Net
+                        KEPAKARAN
+
+                                                                                         IT Security             QA & Testing
+
+                                                                                         SIEM, EDR, ISMS         SIT, UAT, performance
+
+                      Analytics  Software
+
+AgroTrade 2.0 · KPKM                                                 Muka Surat 04 / 14                                                 SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                                                                Senibina Teknologi
+
+Senibina Teknologi & Kerjasama
+
+Tiga lapisan, satu pasukan, banyak teknologi terbukti
+
+Senibina kami mengikut pendekatan tiga lapisan piawai industri. Setiap lapisan menggunakan teknologi yang telah terbukti di pasaran, bukan eksperimen. Inilah
+teknologi yang sama yang menggerakkan sistem nasional kami hari ini.
+
+APPLICATION LAYER                                                                                                                                              Apa yang pengguna lihat dan gunakan
+
+        System + Mobile                              Database                       Analytics          Repository                                               DevSecOps
+PHP, Laravel, Flutter, .NET, HTML5          MySQL, Oracle, PostgreSQL      Power BI, Jasper, Tableau  GitHub, GitLab                                           CI/CD pipelines
+
+TECHNOLOGY LAYER                                                                                                                       Mesin, rangkaian dan keselamatan di belakang tabir
+
+                         End User                        HW & OS           Backup & Virt                           Security                                            Network & Cloud
+           Dell, HP, Canon, Kodak, Samsung  Dell, Huawei, RedHat, Windows  Veeam, VMware              PaloAlto, Fortinet, CrowdStrike                          F5, AWS, MyGOV*Net, Docker, K8s
+
+SERVICE LAYER                                                                                                                 Manusia yang memastikan semuanya berjalan setiap hari
+
+                          Migrasi            Implementation                Latihan & Doc                  Project Mgmt                                               Sokongan
+                    AD, network, systems    SPA, V&V, deployment           Workshop, ISMP             PMO, change, site prep                                   Helpdesk, DR, SIEM, RE
+
+ANALOGI               Lapisan ini ibarat sebuah restoran. Application ialah menu yang dilihat tetamu. Technology ialah dapur dengan peralatan lengkap. Service ialah chef, pelayan dan pengurus
+                      yang memastikan semuanya berjalan setiap hari.
+
+AgroTrade 2.0 · KPKM                                                       Muka Surat 05 / 14                                                                  SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                                                               Portfolio & Impak
+
+ Portfolio Sistem Nasional
+
+  Angka yang menceritakan impak sebenar di seluruh negara
+
+                 $                                            #                                              +                                  @
+
+         RM5B                                          1.3J                                            4.9J                              416K
+
+Hasil kastam tahunan dijana melalui MySToDS  Permohonan kerja diuruskan IRIS setiap tahun         Pelajar dipantau melalui SPPIP  Rakyat luar negara disokong eKonsular
+
+       %                                               &                                                  *                                !
+
+RM878J                                            32K                                                323K                             2K+
+
+Hasil levi digital MyDLV                     Sijil halal eHalal setiap tahun                      Kes penapisan filem iLPF        Organisasi diaudit eAMS
+
+KEMENTERIAN & AGENSI YANG MEMPERCAYAI KAMI
+
+ JKDM · Kastam Diraja                         KDN · Dalam Negeri                            KKM · Kesihatan                        KLN · Luar Negeri
+ JPM · Perdana Menteri                        MITI · Perdagangan                            SPA · Perkhidmatan Awam                KPM · Pelajaran
+ KPT · Pengajian Tinggi                       KUSKOP · Usahawan                             JAKIM · Hal Ehwal Islam                NACSA · Keselamatan Siber
+
+AgroTrade 2.0 · KPKM                                                          Muka Surat 06 / 14                                                              SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                   Portfolio Sistem · Sistem yang menjana dan melindungi hasil Malaysia
+
+ Hasil Negara & Kewangan
+
+  Sistem yang menjana dan melindungi hasil Malaysia
+
+    MySToDS                                           RM5B                                                            MyDLV                                              RM878J
+
+Sistem Deklarasi Cukai Jualan Digital                 HASIL TAHUNAN                                               Sistem Pengurusan Levi Digital                                          HASIL LEVI
+
+JABATAN KASTAM DIRAJA MALAYSIA                                                                                    JABATAN KASTAM DIRAJA MALAYSIA
+
+Mengautomasi kutipan cukai secara tepat dan telus                                                                 Apa yang dahulunya manual, kini digital sepenuhnya
+
+MySToDS mentakrif semula pengisytiharan cukai jualan di Malaysia. Pengesahan masa nyata                           MyDLV memodenkan pengurusan levi dengan automasi pengiraan, bayaran serta-merta dan
+membantu syarikat mematuhi peraturan tanpa kerumitan, sambil memberikan MOF keupayaan                             capaian tunggal untuk semua pihak. Sistem ini menutup jurang ketidakcekapan dan kebocoran
+pemantauan penuh. Hasilnya: pelaporan tepat, kebocoran dikurangkan, hasil negara diperkukuh.                      hasil yang mengancam integriti fiskal negara.
+
+ Validasi automatik mengurangkan ralat manual                                                                      Pengiraan levi automatik tanpa kesilapan manual
+ Papan pemuka MOF masa nyata                                                                                       Audit trail penuh untuk setiap transaksi
+ Mengautomasi kerja yang dahulu memakan berhari-hari                                                               Mengurangkan beban pentadbiran kerajaan dan industri
+
+AgroTrade 2.0 · KPKM                                                                          Muka Surat 07 / 14                                                         SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                   Portfolio Sistem · Sistem yang menggerakkan perkhidmatan awam
+
+ Tadbir Urus & Pengambilan
+
+  Sistem yang menggerakkan perkhidmatan awam
+
+    IRIS                                                         1.3J                                                 eADBC                                       Juta+
+
+Pendigitalan Pengambilan Awam                             PERMOHONAN / TAHUN                                      Sistem Digital Dokumen Kelulusan                PERMIT / TAHUN
+
+SURUHANJAYA PERKHIDMATAN AWAM                                                                                     MINISTRY OF INVESTMENT, TRADE & INDUSTRY
+
+Daripada permohonan hingga pemilihan, sepenuhnya digital                                                          Pematuhan perdagangan tanpa sempadan
+
+IRIS mengubah cara Malaysia merekrut penjawat awam. Setiap peringkat dilindungi semakan,                          eADBC mendigitalkan Dokumen Kelulusan untuk bank dan jabatan kastam. Pengesahan masa
+ketelusan dan jejak audit untuk memastikan hanya calon berasaskan merit diterima. Sistem ini                      nyata antara peniaga, bank dan kastam menghapuskan kelewatan, mencegah penipuan dan
+bukan sekadar borang dalam talian, ia gerbang kepada pembentukan tenaga kerja masa depan                          memudahkan urusan perdagangan rentas sempadan Malaysia.
+negara.
+
+ Kapasiti memproses sehingga 20 juta permohonan                                                                    Pengesahan masa nyata bank dan kastam
+ Jejak audit penuh untuk setiap kelulusan                                                                          Mencegah penipuan dokumen perdagangan
+ Integrasi dengan JPN dan agensi pengambilan                                                                       Memudahkan eksport dan import rakyat Malaysia
+
+AgroTrade 2.0 · KPKM                                                                          Muka Surat 08 / 14                                                  SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                             Portfolio Sistem · Sistem yang menjaga rakyat Malaysia
+
+ Kesihatan & Forensik
+
+  Sistem yang menjaga rakyat Malaysia
+
+    NSFiRM                                                  100K+                               MeDC@St                                             2.4K
+
+Platform Forensik Nasional                                  REKOD / TAHUN                   Permohonan Peranti Perubatan                            LESEN AKTIF
+
+KEMENTERIAN KESIHATAN MALAYSIA                                                              KEMENTERIAN KESIHATAN MALAYSIA
+
+Daripada autopsi hingga pelaporan, semua dalam satu sistem                                  Memastikan hanya peranti selamat memasuki pasaran
+
+NSFiRM mendigitalkan keseluruhan aliran kerja forensik dan menjana Pangkalan Data Kematian  MeDC@St 2.0 ialah tulang belakang pendaftaran dan kelulusan peranti perubatan di Malaysia.
+Nasional Malaysia. Ia menghubungkan bidang perubatan forensik dengan kesihatan awam dan     Sistem ini memusatkan permohonan, mengurangkan kelewatan dan memastikan setiap peranti
+agensi penguatkuasaan, mempertingkatkan keberkesanan sistem kesihatan dan keadilan negara.  mematuhi piawaian keselamatan kebangsaan untuk melindungi pesakit.
+
+ Pangkalan Data Kematian Nasional Malaysia                                                   Rekod telus dan boleh dijejaki
+ Sokong penyelidikan epidemiologi                                                            Mempercepatkan kelulusan untuk pengeluar dan pengedar
+ Integrasi dengan PDRM dan jabatan kesihatan                                                 Melindungi keselamatan pesakit
+
+AgroTrade 2.0 · KPKM                                        Muka Surat 09 / 14                                                                      SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                   Portfolio Sistem · Sistem yang membina generasi akan datang
+
+ Pendidikan & Penyelidikan
+
+  Sistem yang membina generasi akan datang
+
+    SPPIP                                                     4.9J                                                    eRMS                                          10K+
+
+Pemantauan Institusi Pendidikan                           PELAJAR DIPANTAU                                        Sistem Pengurusan Penyelidikan                    PROJEK AKTIF
+
+KEMENTERIAN PELAJARAN MALAYSIA                                                                                    KEMENTERIAN PENGAJIAN TINGGI
+
+Setiap sekolah dinilai dengan tepat, telus dan konsisten                                                          Memperkasa kecemerlangan akademik universiti
+
+SPPIP mendigitalkan pemeriksaan dan penilaian institusi pendidikan di seluruh negara. Dengan                      RMS mengurus keseluruhan kitaran penyelidikan universiti dari cadangan hingga pelaporan akhir.
+data berpusat, KPM dapat merangka dasar berasaskan bukti dan memastikan setiap murid                              Ia menyelaraskan penyelidikan dengan strategi KPT, menggabungkan data antara institusi dan
+Malaysia mendapat manfaat daripada institusi yang menepati piawaian tertinggi.                                    menyokong aspirasi Malaysia sebagai hab serantau bagi ilmu dan inovasi.
+
+ Memantau 10,200 sekolah dan 400,000 guru                                                                          Aliran kerja penyelidikan dari hujung ke hujung
+ Laporan penilaian dijana lebih pantas                                                                             Data dikongsi antara universiti
+ Sokong pembuatan dasar berasaskan data                                                                            Sokong agenda R&D nasional
+
+AgroTrade 2.0 · KPKM                                                                          Muka Surat 10 / 14                                                    SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                Portfolio Sistem · Sistem yang menggerakkan ekonomi tempatan
+
+ Industri, Halal & Usahawan
+
+  Sistem yang menggerakkan ekonomi tempatan
+
+    eHALAL                                                      32K                                                TEKUN                                 RM700J
+
+Pendigitalan Tadbir Urus Halal                                SIJIL / TAHUN                                    Permohonan Pembiayaan Dalam Talian        DISALURKAN / TAHUN
+
+JABATAN KEMAJUAN ISLAM MALAYSIA                                                                                KEMENTERIAN PEMBANGUNAN USAHAWAN
+
+Memperkukuh kedudukan Malaysia sebagai peneraju halal global                                                   Kelulusan lebih pantas, akses lebih luas
+
+Sistem eHalal Kebangsaan menyatukan aplikasi, perkakasan dan perisian dalam satu platform                      TEKUN-Online mentransformasikan cara usahawan mikro dan PKS mendapatkan pembiayaan.
+digital bersepadu untuk pensijilan dan pematuhan halal di seluruh negara. Ia melindungi                        Proses manual digantikan platform digital sepenuhnya, mempercepatkan kelulusan dan
+kepercayaan pengguna dan menyokong pertumbuhan industri halal Malaysia.                                        memastikan lebih ramai usahawan luar bandar mendapat akses kepada pembiayaan penting.
+
+ Lebih 8,000 syarikat menggunakan sistem                                                                        500,000+ permohonan setiap tahun
+ Pemantauan pematuhan di seluruh Malaysia                                                                       Akses untuk usahawan luar bandar
+ Menyokong eksport halal ke pasaran global                                                                      Memacu pertumbuhan ekonomi akar umbi
+
+AgroTrade 2.0 · KPKM                                                                       Muka Surat 11 / 14                                            SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                Portfolio Sistem · Sistem yang melindungi negara dan rakyat
+
+ Keselamatan, Diplomatik & Sokongan
+
+  Sistem yang melindungi negara dan rakyat
+
+    eKONSULAR                                        416K                                                          Helpdesk                                          1K+
+
+Memodenkan Perkhidmatan Diplomatik                RAKYAT DISOKONG                                              Tiket & Laporan 8 Kementerian                    TIKET / BULAN SLA
+
+KEMENTERIAN LUAR NEGERI                                                                                        PELBAGAI KEMENTERIAN
+
+Menyokong rakyat Malaysia di 740 misi diplomatik                                                               Penyelarasan digital menyeluruh merentas agensi
+
+eKONSULAR mendigitalkan pengesahan dokumen, pengiktirafan dan sokongan rakyat Malaysia di                      Sistem Helpdesk memusatkan permohonan perkhidmatan, aduan dan maklum balas daripada 8
+luar negara. Sistem ini menyatukan pelbagai proses legasi ke dalam satu platform selamat,                      kementerian dalam satu platform. Lebih 1,000 tiket diselesaikan dalam tempoh SLA setiap bulan
+memastikan operasi lancar di semua kedutaan dan konsulat.                                                      dengan automasi aliran kerja dan papan pemuka masa nyata.
+
+ 740 misi diplomatik di seluruh dunia                                                                           Automasi aliran kerja merentas 8 kementerian
+ Migrasi sistem legasi tanpa gangguan                                                                           Papan pemuka prestasi masa nyata
+ Perlindungan data peribadi rakyat                                                                              Pematuhan SLA dipantau secara automatik
+
+AgroTrade 2.0 · KPKM                                                                       Muka Surat 12 / 14                                                   SULIT / CONFIDENTIAL
+PROFIL SYARIKAT                                                                                                                                                       Cara Kami Bekerja
+
+Bagaimana Kami Sampaikan
+
+Lima langkah, satu komitmen, sifar kejutan
+
+Setiap projek kami mengikut metodologi yang sama, diasah selama 23 tahun. Bukan kerana kami suka birokrasi, tetapi kerana setiap langkah ini wujud kerana ada projek
+terdahulu yang gagal tanpanya.
+
+                    1                                   2                                        3                                                4                                        5
+
+               Discovery                              Design                                     Build                                           Test                                    Sustain
+
+Kajian BRS, SRS, SDS bersama pengguna  Senibina, prototaip, ERD, UI mockup  Pembangunan agile, sprint dua mingguan                    SIT, UAT, PAT, FAT, SPA, PST  Latihan, go-live, jaminan, sokongan berterusan
+                        sebenar
+
+Patuh PPrISA                                                                Sprint Dua Mingguan                                       Tiada Sub-kontrak Teras
+
+Setiap dokumen, setiap fasa, setiap serahan menepati                        Pengguna melihat kemajuan setiap dua minggu, bukan        Kerja teras, pembangunan, integrasi, migrasi, ujian, semuanya
+piawaian Pengurusan Projek ICT Sektor Awam dan Jabatan                      menunggu enam bulan untuk hairan dengan hasil yang tidak  oleh pasukan dalaman. Tiada perantara, tiada alasan.
+Digital Negara.                                                             sepadan dengan keperluan.
+
+AgroTrade 2.0 · KPKM                                                        Muka Surat 13 / 14                                                                        SULIT / CONFIDENTIAL
+"
+
+We Build the Systems
+That Build Malaysia.
+
+EMPOWERING TEAMS · ENHANCING SERVICE
+
+MULA SERTA-MERTA                                     KAWALAN PENUH                                        SOKONGAN JANGKA PANJANG
+
+Projek bermula sebaik Surat Tawaran diterima, tanpa  Setiap hasil dan sumber projek dikawal oleh pasukan  Sistem yang kami serahkan masih beroperasi dan
+menunggu bayaran mobilisasi.                         dalaman, bukan sub-kontraktor.                       disokong selepas bertahun-tahun.
+
+SYARIKAT                                                                                                  Disediakan untuk Kementerian Pertanian dan Keterjaminan Makanan
+                                                                                                                                                    Muka Surat 14 / 14 · SULIT / CONFIDENTIAL
+23 tahun · 53 pakar · Kuala Lumpur, Malaysia
+

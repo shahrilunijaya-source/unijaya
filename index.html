@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unijaya Resources Sdn Bhd — We Build the Systems That Build Malaysia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.48/build/spline-viewer.js"></script>
+
+  <style>
+    /* ─── Design Tokens ───────────────────────────────── */
+    :root {
+      --red:          #CC0000;
+      --red-dark:     #AA0000;
+      --red-light:    rgba(204,0,0,0.08);
+      --navy:         #061B31;
+      --black:        #0A0A0A;
+      --slate:        #64748D;
+      --border:       #E5EDF5;
+      --off-white:    #F8FAFC;
+      --shadow-blue:  rgba(50,50,93,0.25);
+      --shadow-black: rgba(0,0,0,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: #fff; color: var(--navy); margin: 0; }
+
+    /* ─── Hero Mesh Gradient (Stripe-style layered) ──── */
+    .hero-mesh {
+      background: #ffffff;
+      background-image:
+        radial-gradient(ellipse 70% 70% at 80% 10%, rgba(204,0,0,0.20) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 10% 90%, rgba(204,0,0,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse 55% 55% at 15% 15%, rgba(83,58,253,0.045) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 60% at 50% 50%, rgba(140,140,140,0.05) 0%, transparent 50%);
+      background-size: 140% 140%;
+      animation: meshDrift 32s ease-in-out infinite alternate;
+    }
+    @keyframes meshDrift {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-mesh { animation: none; }
+    }
+
+    /* ─── Spline 3D background ────────────────────────── */
+    .hero-spline {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+      /* Shift the robot right so ~30% of it tucks behind the stats card */
+      transform: translateX(8%);
+    }
+    .hero-spline spline-viewer {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: auto;
+    }
+    /* Cover the "Built with Spline" watermark (bottom-right of the viewer).
+       Sits inside .hero-spline so it shares the same translate + opacity
+       layer and stays aligned with the logo underneath. */
+    .hero-spline-logo-cover {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 180px;
+      height: 60px;
+      background: #ffffff;
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* Let mouse reach the 3D scene through the hero content wrapper,
+       but keep text + interactive elements clickable/selectable. */
+    .hero-content { pointer-events: none; }
+    .hero-content h1,
+    .hero-content p,
+    .hero-content a,
+    .hero-content button,
+    .hero-content .stats-card-wrap { pointer-events: auto; }
+
+    /* ─── Shadows ─────────────────────────────────────── */
+    .stripe-shadow {
+      box-shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.10) 0px 18px 36px -18px;
+    }
+    .stripe-shadow-sm {
+      box-shadow: rgba(50,50,93,0.15) 0px 15px 35px -15px, rgba(0,0,0,0.06) 0px 8px 16px -8px;
+    }
+
+    /* ─── Marquee ─────────────────────────────────────── */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 35s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+    /* ─── Scroll Reveals ──────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    /* .reveal initial state set via JS — visible by default for no-JS/prerender */
+    .js-ready .reveal { opacity: 0; transform: translateY(24px); }
+    .reveal.visible { animation: fadeUp 0.65s cubic-bezier(0.22,1,0.36,1) forwards; }
+    .reveal.visible.d1 { animation-delay: 0.10s; }
+    .reveal.visible.d2 { animation-delay: 0.20s; }
+    .reveal.visible.d3 { animation-delay: 0.30s; }
+    .reveal.visible.d4 { animation-delay: 0.40s; }
+
+    /* ─── Card Hover Lift ─────────────────────────────── */
+    .card-hover {
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: rgba(50,50,93,0.25) 0px 30px 45px -30px, rgba(0,0,0,0.10) 0px 18px 36px -18px;
+    }
+
+    /* ─── Bento ───────────────────────────────────────── */
+    .bento-tags {
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+    .bento-card:hover .bento-tags { opacity: 1; }
+    .bento-card {
+      transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+    }
+    .ai-tile {
+      background: linear-gradient(145deg, #fff0f0 0%, #fff8f8 50%, #ffffff 100%);
+      transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+    }
+    .ai-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px rgba(204,0,0,0.18), rgba(204,0,0,0.14) 0px 24px 48px -20px;
+    }
+
+    /* ─── Buttons ─────────────────────────────────────── */
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: background 150ms ease, transform 150ms ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy);
+      padding: 12px 24px;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 400;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 150ms ease, color 150ms ease, transform 150ms ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: #c0ccd8; color: var(--red); transform: translateY(-1px); }
+
+    /* ─── Nav links ───────────────────────────────────── */
+    .nav-link {
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    .nav-link:hover { color: var(--red); }
+
+    /* ─── Language Toggle ─────────────────────────────── */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 0;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--slate);
+      border-radius: 4px;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .lang-btn:hover { color: var(--navy); }
+    .lang-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    /* ─── Form Styles ─────────────────────────────────── */
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--navy);
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .form-input:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(204,0,0,0.10);
+    }
+    .form-textarea { resize: vertical; min-height: 120px; line-height: 1.55; }
+    .form-input::placeholder, .form-textarea::placeholder { color: #9CA3B3; }
+
+    /* ─── Process step hover ──────────────────────────── */
+    .process-circle {
+      transition: box-shadow 200ms ease;
+    }
+    .process-step:hover .process-circle {
+      box-shadow: 0 0 0 6px rgba(204,0,0,0.12);
+    }
+
+    /* ─── Stats card divider ──────────────────────────── */
+    .stat-divider { border-top: 1px solid var(--border); }
+
+    /* ─── Footer links ────────────────────────────────── */
+    .footer-link {
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 150ms ease;
+      display: block;
+      margin-bottom: 10px;
+    }
+    .footer-link:hover { color: #fff; }
+
+    /* ─── Section labels ──────────────────────────────── */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* ─── Responsive helpers ──────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr !important; }
+      .stats-card-wrap { display: none !important; }
+      .bento-grid { grid-template-columns: repeat(2, 1fr) !important; grid-template-rows: auto !important; }
+      .bento-grid > * { grid-column: auto !important; grid-row: auto !important; min-height: auto !important; }
+      .pillars-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .process-flow { flex-wrap: wrap !important; gap: 24px !important; }
+      .process-connector { display: none !important; }
+    }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    /* ─── Portfolio Category Tabs ─────────────────────── */
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    .cat-tab {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: var(--slate);
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.18s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.18s cubic-bezier(0.22,1,0.36,1),
+                  color 0.18s, border-color 0.18s, background 0.18s;
+    }
+    .cat-tab:hover { transform: translateY(-1px); border-color: rgba(204,0,0,0.35); color: var(--navy); }
+    .cat-tab:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+    .cat-tab .cat-count {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--slate);
+      background: var(--off-white);
+      padding: 2px 7px;
+      border-radius: 999px;
+      transition: color 0.18s, background 0.18s;
+    }
+    .cat-tab[aria-pressed="true"] {
+      color: #fff;
+      background: var(--navy);
+      border-color: var(--navy);
+      box-shadow: rgba(50,50,93,0.25) 0px 8px 18px -8px, rgba(0,0,0,0.10) 0px 4px 10px -4px;
+    }
+    .cat-tab[aria-pressed="true"][data-cat-red="1"] {
+      background: var(--red);
+      border-color: var(--red);
+      box-shadow: rgba(204,0,0,0.35) 0px 8px 18px -8px, rgba(0,0,0,0.10) 0px 4px 10px -4px;
+    }
+    .cat-tab[aria-pressed="true"] .cat-count {
+      color: #fff;
+      background: rgba(255,255,255,0.18);
+    }
+
+    /* Filtered card animation */
+    .portfolio-card { transition: opacity 0.28s ease, transform 0.28s ease; }
+    .portfolio-card.card-hidden { display: none !important; }
+    @keyframes portfolioPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0)    scale(1); }
+    }
+    .portfolio-card.card-pop { animation: portfolioPop 0.35s cubic-bezier(0.22,1,0.36,1) both; }
+    @media (max-width: 1024px) {
+      .portfolio-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .contact-grid { grid-template-columns: 1fr !important; }
+    }
+    @media (max-width: 640px) {
+      .hero-headline { font-size: 2.25rem !important; letter-spacing: -0.5px !important; }
+      .nav-links { display: none; }
+      .bento-grid { grid-template-columns: 1fr !important; }
+      .pillars-grid { grid-template-columns: 1fr !important; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr) !important; }
+      .footer-grid { grid-template-columns: 1fr !important; }
+      .portfolio-grid { grid-template-columns: 1fr !important; }
+      .contact-form-grid { grid-template-columns: 1fr !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════════════════ -->
+<nav style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;height:68px;display:flex;align-items:center;justify-content:space-between;">
+
+    <!-- Logo -->
+    <a href="#" style="display:flex;align-items:center;flex-shrink:0;">
+      <img src="brand_assets/logounijaya.png" alt="Unijaya Resources" style="height:36px;width:auto;display:block;">
+    </a>
+
+    <!-- Desktop links -->
+    <div class="nav-links" style="display:flex;gap:28px;align-items:center;">
+      <a href="#about" class="nav-link" data-en="About" data-ms="Tentang">Tentang</a>
+      <a href="#expertise" class="nav-link" data-en="Expertise" data-ms="Kepakaran">Kepakaran</a>
+      <a href="#portfolio" class="nav-link" data-en="Portfolio" data-ms="Portfolio">Portfolio</a>
+      <a href="#impact" class="nav-link" data-en="Impact" data-ms="Impak">Impak</a>
+      <a href="#process" class="nav-link" data-en="Process" data-ms="Proses">Proses</a>
+      <a href="#contact" class="nav-link" data-en="Contact" data-ms="Hubungi">Hubungi</a>
+    </div>
+
+    <!-- CTA + Lang toggle -->
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="lang-toggle" role="group" aria-label="Language selector">
+        <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+        <button type="button" class="lang-btn active" data-lang="ms" aria-label="Bahasa Malaysia">BM</button>
+      </div>
+      <a href="#contact" class="btn-primary" style="padding:9px 20px;font-size:14px;" data-en="Contact Us &rarr;" data-ms="Hubungi Kami &rarr;">Hubungi Kami &rarr;</a>
+      <!-- Mobile hamburger -->
+      <button id="nav-toggle" style="display:none;background:none;border:none;cursor:pointer;padding:4px;" aria-label="Menu">
+        <i data-lucide="menu" style="width:22px;height:22px;color:var(--navy);"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="nav-menu" class="hidden" style="border-top:1px solid var(--border);background:#fff;padding:16px 32px 20px;">
+    <a href="#about" class="nav-link" style="display:block;padding:10px 0;border-bottom:1px solid var(--border);" data-en="About" data-ms="Tentang">Tentang</a>
+    <a href="#expertise" class="nav-link" style="display:block;padding:10px 0;border-bottom:1px solid var(--border);" data-en="Expertise" data-ms="Kepakaran">Kepakaran</a>
+    <a href="#portfolio" class="nav-link" style="display:block;padding:10px 0;border-bottom:1px solid var(--border);" data-en="Portfolio" data-ms="Portfolio">Portfolio</a>
+    <a href="#impact" class="nav-link" style="display:block;padding:10px 0;border-bottom:1px solid var(--border);" data-en="Impact" data-ms="Impak">Impak</a>
+    <a href="#process" class="nav-link" style="display:block;padding:10px 0;border-bottom:1px solid var(--border);" data-en="Process" data-ms="Proses">Proses</a>
+    <a href="#contact" class="nav-link" style="display:block;padding:10px 0;" data-en="Contact" data-ms="Hubungi">Hubungi</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════════════ -->
+<section id="about" class="hero-mesh" style="min-height:100vh;display:flex;align-items:center;padding:80px 0 60px;position:relative;overflow:hidden;">
+  <div class="hero-spline" aria-hidden="true">
+    <spline-viewer url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" loading-anim-type="none"></spline-viewer>
+    <!-- Patch to hide the "Built with Spline" watermark in the bottom-right corner -->
+    <div class="hero-spline-logo-cover"></div>
+  </div>
+  <div class="hero-content" style="max-width:1200px;margin:0 auto;padding:0 32px;width:100%;position:relative;z-index:1;">
+
+    <div class="hero-grid" style="display:grid;grid-template-columns:3fr 2fr;gap:64px;align-items:center;">
+
+      <!-- Left: Headline -->
+      <div>
+        <p class="eyebrow" style="margin-bottom:20px;" data-en="Unijaya Resources Sdn Bhd &middot; Est. July 2002" data-ms="Unijaya Resources Sdn Bhd &middot; Ditubuhkan Julai 2002">Unijaya Resources Sdn Bhd &middot; Ditubuhkan Julai 2002</p>
+
+        <h1 class="hero-headline" style="font-size:3.5rem;font-weight:300;color:var(--navy);line-height:1.05;letter-spacing:-1.4px;margin:0 0 24px;"
+            data-en-html="We Build the Systems<br>That <span style='color:var(--red);font-weight:500;'>Build Malaysia.</span>"
+            data-ms-html="Kami Bina Sistem<br>Yang <span style='color:var(--red);font-weight:500;'>Bina Malaysia.</span>">
+          Kami Bina Sistem<br>
+          Yang <span style="color:var(--red);font-weight:500;">Bina Malaysia.</span>
+        </h1>
+
+        <p style="font-size:1.125rem;font-weight:300;color:var(--slate);line-height:1.65;margin:0 0 36px;max-width:560px;"
+           data-en="24 years of resilience, powered by 85% local experts and 15% international specialists — weaving a batik of national-scale digital infrastructures."
+           data-ms="24 tahun ketabahan, digerakkan oleh 85% pakar tempatan dan 15% pakar antarabangsa — menenun batik infrastruktur digital berskala nasional.">
+          24 tahun ketabahan, digerakkan oleh 85% pakar tempatan dan 15% pakar antarabangsa — menenun batik infrastruktur digital berskala nasional.
+        </p>
+
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="#contact" class="btn-primary" data-en="Contact Us &rarr;" data-ms="Hubungi Kami &rarr;">Hubungi Kami &rarr;</a>
+          <a href="#portfolio" class="btn-ghost" data-en="View Portfolio" data-ms="Lihat Portfolio">Lihat Portfolio</a>
+        </div>
+
+        <!-- Inline mini-stats for mobile (hidden on desktop) -->
+        <div class="reveal d4" style="display:none;margin-top:40px;padding:24px;background:#fff;border:1px solid rgba(204,0,0,0.15);border-radius:8px;" id="mobile-stats">
+          <p class="eyebrow" style="margin-bottom:16px;">Impak Nasional</p>
+          <div style="display:flex;gap:32px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:2rem;font-weight:700;color:var(--red);letter-spacing:-0.96px;line-height:1;" data-count="8" data-prefix="RM" data-suffix="B">RM8B</div>
+              <div style="font-size:12px;color:var(--slate);margin-top:2px;">Hasil kastam &middot; MySToDS</div>
+            </div>
+            <div>
+              <div style="font-size:2rem;font-weight:700;color:var(--navy);letter-spacing:-0.96px;line-height:1;" data-count="1.3" data-suffix="J">1.3J</div>
+              <div style="font-size:12px;color:var(--slate);margin-top:2px;">Permohonan &middot; IRIS</div>
+            </div>
+            <div>
+              <div style="font-size:2rem;font-weight:700;color:var(--navy);letter-spacing:-0.96px;line-height:1;" data-count="4.9" data-suffix="J">4.9J</div>
+              <div style="font-size:12px;color:var(--slate);margin-top:2px;">Pelajar &middot; SPPIP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Stats Card -->
+      <div class="stats-card-wrap">
+        <div class="stripe-shadow" style="background:rgba(255,255,255,0.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(204,0,0,0.18);border-radius:10px;padding:36px;position:relative;overflow:hidden;">
+          <!-- Subtle red corner accent -->
+          <div style="position:absolute;top:0;right:0;width:80px;height:80px;background:radial-gradient(circle at top right,rgba(204,0,0,0.06),transparent 70%);pointer-events:none;"></div>
+
+          <p class="eyebrow" style="margin-bottom:24px;" data-en="National Impact" data-ms="Impak Nasional">Impak Nasional</p>
+
+          <!-- Stat 1 -->
+          <div style="margin-bottom:20px;">
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;">
+              <span style="font-size:2.75rem;font-weight:700;color:var(--red);letter-spacing:-0.96px;line-height:1;" data-count="8" data-prefix="RM" data-suffix="B">RM8B</span>
+            </div>
+            <div style="font-size:13px;color:var(--slate);margin-bottom:6px;" data-en="Annual customs revenue generated via MySToDS" data-ms="Hasil kastam tahunan dijana melalui MySToDS">Hasil kastam tahunan dijana melalui MySToDS</div>
+            <span style="font-size:10px;font-weight:600;letter-spacing:1px;background:rgba(204,0,0,0.08);color:var(--red);padding:3px 8px;border-radius:3px;">JKDM</span>
+          </div>
+
+          <div class="stat-divider" style="margin-bottom:20px;"></div>
+
+          <!-- Stat 2 -->
+          <div style="margin-bottom:20px;">
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;">
+              <span style="font-size:2.25rem;font-weight:700;color:var(--navy);letter-spacing:-0.96px;line-height:1;" data-count="1.3" data-suffix="J" data-suffix-en="M" data-suffix-ms="J">1.3J</span>
+            </div>
+            <div style="font-size:13px;color:var(--slate);margin-bottom:6px;" data-en="Job applications handled by IRIS each year" data-ms="Permohonan kerja diuruskan IRIS setiap tahun">Permohonan kerja diuruskan IRIS setiap tahun</div>
+            <span style="font-size:10px;font-weight:600;letter-spacing:1px;background:rgba(6,27,49,0.06);color:var(--navy);padding:3px 8px;border-radius:3px;">SPA</span>
+          </div>
+
+          <div class="stat-divider" style="margin-bottom:20px;"></div>
+
+          <!-- Stat 3 -->
+          <div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:4px;">
+              <span style="font-size:2.25rem;font-weight:700;color:var(--navy);letter-spacing:-0.96px;line-height:1;" data-count="4.9" data-suffix="J" data-suffix-en="M" data-suffix-ms="J">4.9J</span>
+            </div>
+            <div style="font-size:13px;color:var(--slate);margin-bottom:6px;" data-en="Students monitored via SPPIP" data-ms="Pelajar dipantau melalui SPPIP">Pelajar dipantau melalui SPPIP</div>
+            <span style="font-size:10px;font-weight:600;letter-spacing:1px;background:rgba(6,27,49,0.06);color:var(--navy);padding:3px 8px;border-radius:3px;">KPM</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     TRUST BAR — Ministry Marquee
+══════════════════════════════════════════════════════ -->
+<div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;overflow:hidden;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;margin-bottom:12px;">
+    <p class="eyebrow" style="text-align:center;" data-en="Trusted by Malaysian Ministries &amp; Agencies" data-ms="Dipercayai oleh Kementerian &amp; Agensi Malaysia">Dipercayai oleh Kementerian &amp; Agensi Malaysia</p>
+  </div>
+  <div class="marquee-wrap" style="overflow:hidden;">
+    <div class="marquee-track" style="gap:12px;padding:0 6px;">
+      <!-- Set 1 -->
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">JKDM &middot; Kastam Diraja</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KDN &middot; Dalam Negeri</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KKM &middot; Kesihatan</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KLN &middot; Luar Negeri</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">JPM &middot; Perdana Menteri</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">MITI &middot; Perdagangan</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">SPA &middot; Perkhidmatan Awam</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KPM &middot; Pelajaran</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KPT &middot; Pengajian Tinggi</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KUSKOP &middot; Usahawan</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">JAKIM &middot; Hal Ehwal Islam</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">NACSA &middot; Keselamatan Siber</span>
+      <!-- Set 2 (duplicate for seamless loop) -->
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">JKDM &middot; Kastam Diraja</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KDN &middot; Dalam Negeri</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KKM &middot; Kesihatan</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KLN &middot; Luar Negeri</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">JPM &middot; Perdana Menteri</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">MITI &middot; Perdagangan</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">SPA &middot; Perkhidmatan Awam</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KPM &middot; Pelajaran</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KPT &middot; Pengajian Tinggi</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">KUSKOP &middot; Usahawan</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">JAKIM &middot; Hal Ehwal Islam</span>
+      <span style="flex-shrink:0;background:#F1F5F9;color:var(--slate);padding:7px 16px;border-radius:4px;font-size:12px;font-weight:500;white-space:nowrap;">NACSA &middot; Keselamatan Siber</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     IMPACT STATS — Dark Band
+══════════════════════════════════════════════════════ -->
+<section id="impact" style="background:var(--black);padding:80px 0;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
+
+    <div class="reveal" style="text-align:center;margin-bottom:56px;">
+      <p class="eyebrow" style="color:rgba(204,0,0,0.8);margin-bottom:12px;" data-en="Impact Portfolio" data-ms="Portfolio Impak">Portfolio Impak</p>
+      <h2 style="font-size:2.25rem;font-weight:300;color:#fff;letter-spacing:-0.64px;margin:0;" data-en="Numbers that tell the real impact" data-ms="Angka yang menceritakan impak sebenar">Angka yang menceritakan impak sebenar</h2>
+    </div>
+
+    <div class="impact-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;">
+
+      <!-- RM8B -->
+      <div class="reveal" style="padding:40px 32px;border-right:1px solid rgba(255,255,255,0.06);text-align:center;">
+        <div style="font-size:3rem;font-weight:700;color:var(--red);letter-spacing:-0.96px;line-height:1;margin-bottom:10px;" data-count="8" data-prefix="RM" data-suffix="B">RM8B</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:8px;line-height:1.5;" data-en="Annual customs revenue" data-ms="Hasil kastam tahunan">Hasil kastam tahunan</div>
+        <span style="font-size:10px;font-weight:600;letter-spacing:1px;background:rgba(204,0,0,0.15);color:rgba(204,0,0,0.9);padding:3px 10px;border-radius:3px;">MySToDS &middot; JKDM</span>
+      </div>
+
+      <!-- 1.3J -->
+      <div class="reveal d1" style="padding:40px 32px;border-right:1px solid rgba(255,255,255,0.06);text-align:center;">
+        <div style="font-size:3rem;font-weight:700;color:var(--red);letter-spacing:-0.96px;line-height:1;margin-bottom:10px;" data-count="1.3" data-suffix="J" data-suffix-en="M" data-suffix-ms="J">1.3J</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:8px;line-height:1.5;" data-en="Job applications a year" data-ms="Permohonan kerja setahun">Permohonan kerja setahun</div>
+        <span style="font-size:10px;font-weight:600;letter-spacing:1px;background:rgba(204,0,0,0.15);color:rgba(204,0,0,0.9);padding:3px 10px;border-radius:3px;">IRIS &middot; SPA</span>
+      </div>
+
+      <!-- 4.9J -->
+      <div class="reveal d2" style="padding:40px 32px;border-right:1px solid rgba(255,255,255,0.06);text-align:center;">
+        <div style="font-size:3rem;font-weight:700;color:var(--red);letter-spacing:-0.96px;line-height:1;margin-bottom:10px;" data-count="4.9" data-suffix="J" data-suffix-en="M" data-suffix-ms="J">4.9J</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:8px;line-height:1.5;" data-en="Students monitored" data-ms="Pelajar dipantau">Pelajar dipantau</div>
+        <span style="font-size:10px;font-weight:600;letter-spacing:1px;background:rgba(204,0,0,0.15);color:rgba(204,0,0,0.9);padding:3px 10px;border-radius:3px;">SPPIP &middot; KPM</span>
+      </div>
+
+      <!-- 416K -->
+      <div class="reveal d3" style="padding:40px 32px;text-align:center;">
+        <div style="font-size:3rem;font-weight:700;color:var(--red);letter-spacing:-0.96px;line-height:1;margin-bottom:10px;" data-count="416" data-suffix="K">416K</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.55);margin-bottom:8px;line-height:1.5;" data-en="Citizens supported abroad" data-ms="Rakyat luar negara disokong">Rakyat luar negara disokong</div>
+        <span style="font-size:10px;font-weight:600;letter-spacing:1px;background:rgba(204,0,0,0.15);color:rgba(204,0,0,0.9);padding:3px 10px;border-radius:3px;">eKonsular &middot; KLN</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PORTFOLIO — 12 National Systems
+══════════════════════════════════════════════════════ -->
+<section id="portfolio" style="padding:112px 0;background:var(--off-white);">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
+
+    <div class="reveal" style="margin-bottom:56px;">
+      <p class="eyebrow" style="margin-bottom:12px;" data-en="Portfolio of National Systems" data-ms="Portfolio Sistem Nasional">Portfolio Sistem Nasional</p>
+      <h2 style="font-size:2.25rem;font-weight:300;color:var(--navy);letter-spacing:-0.64px;margin:0 0 12px;" data-en="Some of our portfolio across the nation" data-ms="Sebahagian daripada portfolio kami di seluruh negara">Sebahagian daripada portfolio kami di seluruh negara</h2>
+      <p style="font-size:1.0625rem;font-weight:300;color:var(--slate);max-width:600px;line-height:1.65;margin:0;" data-en="Active, operational, and trusted — every system we deliver continues to run long after go-live, across Malaysia's critical ministries." data-ms="Aktif, beroperasi, dipercayai — setiap sistem yang kami serahkan terus berjalan selepas go-live, merentasi kementerian utama Malaysia.">Aktif, beroperasi, dipercayai — setiap sistem yang kami serahkan terus berjalan selepas go-live, merentasi kementerian utama Malaysia.</p>
+    </div>
+
+    <!-- Category filter tabs -->
+    <div class="cat-tabs reveal" role="tablist" aria-label="Portfolio category filter">
+      <button class="cat-tab" data-filter="all" data-cat-red="1" aria-pressed="true"
+              data-en="All" data-ms="Semua">Semua
+        <span class="cat-count">12</span>
+      </button>
+      <button class="cat-tab" data-filter="revenue" data-cat-red="1" aria-pressed="false"
+              data-en="Revenue &amp; Finance" data-ms="Hasil &amp; Kewangan">Hasil &amp; Kewangan
+        <span class="cat-count">3</span>
+      </button>
+      <button class="cat-tab" data-filter="governance" aria-pressed="false"
+              data-en="Governance &amp; Recruitment" data-ms="Tadbir Urus &amp; Pengambilan">Tadbir Urus &amp; Pengambilan
+        <span class="cat-count">2</span>
+      </button>
+      <button class="cat-tab" data-filter="health" data-cat-red="1" aria-pressed="false"
+              data-en="Health &amp; Forensics" data-ms="Kesihatan &amp; Forensik">Kesihatan &amp; Forensik
+        <span class="cat-count">2</span>
+      </button>
+      <button class="cat-tab" data-filter="education" aria-pressed="false"
+              data-en="Education &amp; Research" data-ms="Pendidikan &amp; Penyelidikan">Pendidikan &amp; Penyelidikan
+        <span class="cat-count">2</span>
+      </button>
+      <button class="cat-tab" data-filter="industry" data-cat-red="1" aria-pressed="false"
+              data-en="Industry &amp; Halal" data-ms="Industri &amp; Halal">Industri &amp; Halal
+        <span class="cat-count">1</span>
+      </button>
+      <button class="cat-tab" data-filter="security" aria-pressed="false"
+              data-en="Security &amp; Diplomatic" data-ms="Keselamatan &amp; Diplomatik">Keselamatan &amp; Diplomatik
+        <span class="cat-count">2</span>
+      </button>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- 1. MySToDS -->
+      <div class="portfolio-card card-hover reveal" data-cat="revenue" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;" data-en="Revenue &amp; Finance" data-ms="Hasil &amp; Kewangan">Hasil &amp; Kewangan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">MySToDS</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">JKDM</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">RM8B</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Annual customs revenue" data-ms="Hasil kastam tahunan">Hasil kastam tahunan</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Digital sales tax declaration — real-time validation, full MOF monitoring." data-ms="Sistem Deklarasi Cukai Jualan Digital — validasi masa nyata, pemantauan penuh MOF.">Sistem Deklarasi Cukai Jualan Digital — validasi masa nyata, pemantauan penuh MOF.</p>
+      </div>
+
+      <!-- 2. MyDLV -->
+      <div class="portfolio-card card-hover reveal" data-cat="revenue" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;" data-en="Revenue &amp; Finance" data-ms="Hasil &amp; Kewangan">Hasil &amp; Kewangan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">MyDLV</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">JKDM</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">RM878J</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Digital levy revenue" data-ms="Hasil levi digital">Hasil levi digital</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Digital levy management — auto-calculation, instant payments, full audit trail." data-ms="Pengurusan levi digital — pengiraan automatik, bayaran serta-merta, audit trail penuh.">Pengurusan levi digital — pengiraan automatik, bayaran serta-merta, audit trail penuh.</p>
+      </div>
+
+      <!-- 3. IRIS -->
+      <div class="portfolio-card card-hover reveal d1" data-cat="governance" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);margin-bottom:10px;" data-en="Governance &amp; Recruitment" data-ms="Tadbir Urus &amp; Pengambilan">Tadbir Urus &amp; Pengambilan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">IRIS</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">SPA</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;" data-en="1.3M" data-ms="1.3J">1.3J</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Applications a year" data-ms="Permohonan setahun">Permohonan setahun</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="End-to-end digital public-service recruitment — merit-based, fully auditable." data-ms="Pendigitalan pengambilan awam — berasaskan merit, boleh diaudit sepenuhnya.">Pendigitalan pengambilan awam — berasaskan merit, boleh diaudit sepenuhnya.</p>
+      </div>
+
+      <!-- 4. eADBC -->
+      <div class="portfolio-card card-hover reveal d1" data-cat="governance" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);margin-bottom:10px;" data-en="Governance &amp; Recruitment" data-ms="Tadbir Urus &amp; Pengambilan">Tadbir Urus &amp; Pengambilan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">eADBC</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">MITI</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;" data-en="Million+" data-ms="Juta+">Juta+</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Permits a year" data-ms="Permit setahun">Permit setahun</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Digital approval documents — real-time bank &amp; customs verification." data-ms="Sistem Digital Dokumen Kelulusan — pengesahan masa nyata bank dan kastam.">Sistem Digital Dokumen Kelulusan — pengesahan masa nyata bank dan kastam.</p>
+      </div>
+
+      <!-- 5. NSFiRM -->
+      <div class="portfolio-card card-hover reveal d2" data-cat="health" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;" data-en="Health &amp; Forensics" data-ms="Kesihatan &amp; Forensik">Kesihatan &amp; Forensik</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">NSFiRM</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">KKM</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">100K+</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Records a year" data-ms="Rekod setahun">Rekod setahun</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="National forensic platform — Malaysia's National Death Database." data-ms="Platform forensik nasional — Pangkalan Data Kematian Nasional Malaysia.">Platform forensik nasional — Pangkalan Data Kematian Nasional Malaysia.</p>
+      </div>
+
+      <!-- 6. MeDC@St -->
+      <div class="portfolio-card card-hover reveal d2" data-cat="health" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;" data-en="Health &amp; Forensics" data-ms="Kesihatan &amp; Forensik">Kesihatan &amp; Forensik</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">MeDC@St 2.0</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">KKM</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">2.4K</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Active licences" data-ms="Lesen aktif">Lesen aktif</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Medical device registration — centralised applications, national safety standards." data-ms="Pendaftaran peranti perubatan — permohonan berpusat, piawaian keselamatan nasional.">Pendaftaran peranti perubatan — permohonan berpusat, piawaian keselamatan nasional.</p>
+      </div>
+
+      <!-- 7. SPPIP -->
+      <div class="portfolio-card card-hover reveal" data-cat="education" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);margin-bottom:10px;" data-en="Education &amp; Research" data-ms="Pendidikan &amp; Penyelidikan">Pendidikan &amp; Penyelidikan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">SPPIP</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">KPM</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;" data-en="4.9M" data-ms="4.9J">4.9J</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Students monitored" data-ms="Pelajar dipantau">Pelajar dipantau</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Institution monitoring — 10,200 schools, 400,000 teachers, evidence-based policy." data-ms="Pemantauan institusi pendidikan — 10,200 sekolah, 400,000 guru, dasar berasaskan bukti.">Pemantauan institusi pendidikan — 10,200 sekolah, 400,000 guru, dasar berasaskan bukti.</p>
+      </div>
+
+      <!-- 8. eRMS -->
+      <div class="portfolio-card card-hover reveal" data-cat="education" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);margin-bottom:10px;" data-en="Education &amp; Research" data-ms="Pendidikan &amp; Penyelidikan">Pendidikan &amp; Penyelidikan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">eRMS</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">KPT</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">10K+</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Active projects" data-ms="Projek aktif">Projek aktif</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Research management — end-to-end university research workflows, R&amp;D agenda." data-ms="Sistem pengurusan penyelidikan — aliran kerja hujung ke hujung, agenda R&amp;D.">Sistem pengurusan penyelidikan — aliran kerja hujung ke hujung, agenda R&amp;D.</p>
+      </div>
+
+      <!-- 9. eHALAL -->
+      <div class="portfolio-card card-hover reveal d1" data-cat="industry" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;" data-en="Industry, Halal &amp; Entrepreneurs" data-ms="Industri, Halal &amp; Usahawan">Industri, Halal &amp; Usahawan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">eHALAL</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">JAKIM</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">32K</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Certificates a year" data-ms="Sijil setahun">Sijil setahun</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Halal governance platform — 8,000+ companies, global export ready." data-ms="Platform tadbir urus halal — 8,000+ syarikat, sedia eksport global.">Platform tadbir urus halal — 8,000+ syarikat, sedia eksport global.</p>
+      </div>
+
+      <!-- 10. TEKUN -->
+      <div class="portfolio-card card-hover reveal d1" data-cat="revenue" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--red);margin-bottom:10px;" data-en="Revenue &amp; Finance" data-ms="Hasil &amp; Kewangan">Hasil &amp; Kewangan</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">TEKUN-Online</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">KUSKOP</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">RM700J</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Disbursed a year" data-ms="Disalurkan setahun">Disalurkan setahun</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Online micro-financing — 500,000+ applications, rural entrepreneur access." data-ms="Pembiayaan mikro dalam talian — 500,000+ permohonan, akses usahawan luar bandar.">Pembiayaan mikro dalam talian — 500,000+ permohonan, akses usahawan luar bandar.</p>
+      </div>
+
+      <!-- 11. eKONSULAR -->
+      <div class="portfolio-card card-hover reveal d2" data-cat="security" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);margin-bottom:10px;" data-en="Security &amp; Diplomatic" data-ms="Keselamatan &amp; Diplomatik">Keselamatan &amp; Diplomatik</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;">eKONSULAR</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;">KLN</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">416K</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Citizens supported abroad" data-ms="Rakyat disokong">Rakyat disokong</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Consular modernisation — 740 diplomatic missions, unified digital platform." data-ms="Pemodenan konsular — 740 misi diplomatik, platform digital bersatu.">Pemodenan konsular — 740 misi diplomatik, platform digital bersatu.</p>
+      </div>
+
+      <!-- 12. Helpdesk -->
+      <div class="portfolio-card card-hover reveal d2" data-cat="security" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--navy);border-radius:8px;padding:22px;display:flex;flex-direction:column;">
+        <span style="font-size:10px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--navy);margin-bottom:10px;" data-en="Security &amp; Diplomatic" data-ms="Keselamatan &amp; Diplomatik">Keselamatan &amp; Diplomatik</span>
+        <h3 style="font-size:1.125rem;font-weight:600;color:var(--navy);margin:0 0 4px;letter-spacing:-0.2px;" data-en="Multi-Ministry Helpdesk" data-ms="Helpdesk Kementerian">Helpdesk Kementerian</h3>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;font-weight:500;letter-spacing:0.3px;text-transform:uppercase;" data-en="8 Ministries" data-ms="8 Kementerian">8 Kementerian</p>
+        <div style="font-size:1.5rem;font-weight:700;color:var(--navy);line-height:1;margin-bottom:4px;letter-spacing:-0.5px;">1K+</div>
+        <p style="font-size:11px;color:var(--slate);margin:0 0 12px;" data-en="Tickets / month SLA" data-ms="Tiket / bulan SLA">Tiket / bulan SLA</p>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:auto 0 0;" data-en="Unified service desk across 8 ministries — real-time dashboards, automated SLA compliance." data-ms="Meja perkhidmatan bersatu merentasi 8 kementerian — papan pemuka masa nyata, pematuhan SLA automatik.">Meja perkhidmatan bersatu merentasi 8 kementerian — papan pemuka masa nyata, pematuhan SLA automatik.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     EIGHT FIELDS — Bento Grid
+══════════════════════════════════════════════════════ -->
+<section id="expertise" style="padding:112px 0;background:#fff;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
+
+    <div class="reveal" style="margin-bottom:56px;">
+      <p class="eyebrow" style="margin-bottom:12px;" data-en="Technology Capabilities" data-ms="Keupayaan Teknologi">Keupayaan Teknologi</p>
+      <h2 style="font-size:2.25rem;font-weight:300;color:var(--navy);letter-spacing:-0.64px;margin:0 0 12px;" data-en="Six Fields of Expertise" data-ms="Enam Bidang Kepakaran">Enam Bidang Kepakaran</h2>
+      <p style="font-size:1.0625rem;font-weight:300;color:var(--slate);max-width:560px;line-height:1.65;margin:0;" data-en="One team, six core disciplines — everything a modern government project needs, led by our software development expertise." data-ms="Satu pasukan, enam disiplin teras — semua yang projek kerajaan moden perlukan, dikepalai oleh kepakaran pembangunan perisian kami.">Satu pasukan, enam disiplin teras — semua yang projek kerajaan moden perlukan, dikepalai oleh kepakaran pembangunan perisian kami.</p>
+    </div>
+
+    <!-- Bento Grid: 3 cols x 3 rows. Software Dev flagship spans col 1 rows 1-2; 4 small cards fill cols 2-3 rows 1-2; Data Analytics spans full width row 3 -->
+    <div class="bento-grid" style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto);gap:14px;">
+
+      <!-- FLAGSHIP: Software Development — col 1, spans rows 1-3 -->
+      <div class="bento-card ai-tile reveal" style="grid-column:1 / 2;grid-row:1 / 4;border:1px solid rgba(204,0,0,0.22);border-radius:12px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;min-height:420px;position:relative;overflow:hidden;">
+        <div style="position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(204,0,0,0.08),transparent 70%);pointer-events:none;"></div>
+        <div style="position:relative;z-index:1;">
+          <p class="eyebrow" style="margin-bottom:16px;">Flagship &middot; Teras Perniagaan</p>
+          <div style="width:52px;height:52px;background:rgba(204,0,0,0.12);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+            <i data-lucide="code-2" style="width:26px;height:26px;color:var(--red);"></i>
+          </div>
+          <h3 style="font-size:1.5rem;font-weight:600;color:var(--navy);margin:0 0 12px;letter-spacing:-0.4px;line-height:1.2;">Software Development</h3>
+          <p style="font-size:15px;color:var(--slate);margin:0 0 24px;line-height:1.65;">Pembangunan perisian full-stack yang dipercayai oleh kementerian Malaysia selama 24 tahun. Dari BRS hingga go-live — setiap baris kod dihasilkan oleh pasukan dalaman kami, tanpa sub-kontrak.</p>
+          <ul style="list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;">
+            <li style="font-size:13px;color:var(--navy);display:flex;align-items:center;gap:8px;"><i data-lucide="check" style="width:14px;height:14px;color:var(--red);"></i>Senibina microservices berskala nasional</li>
+            <li style="font-size:13px;color:var(--navy);display:flex;align-items:center;gap:8px;"><i data-lucide="check" style="width:14px;height:14px;color:var(--red);"></i>Sprint dua mingguan, serahan berterusan</li>
+            <li style="font-size:13px;color:var(--navy);display:flex;align-items:center;gap:8px;"><i data-lucide="check" style="width:14px;height:14px;color:var(--red);"></i>Patuh PPrISA, ISO 27001, MyMRA</li>
+          </ul>
+        </div>
+        <div class="bento-tags" style="display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1;">
+          <span style="font-size:11px;font-weight:500;background:rgba(204,0,0,0.10);color:var(--red);padding:5px 11px;border-radius:4px;">Laravel</span>
+          <span style="font-size:11px;font-weight:500;background:rgba(204,0,0,0.10);color:var(--red);padding:5px 11px;border-radius:4px;">.NET</span>
+          <span style="font-size:11px;font-weight:500;background:rgba(204,0,0,0.10);color:var(--red);padding:5px 11px;border-radius:4px;">Node.js</span>
+          <span style="font-size:11px;font-weight:500;background:rgba(204,0,0,0.10);color:var(--red);padding:5px 11px;border-radius:4px;">React</span>
+          <span style="font-size:11px;font-weight:500;background:rgba(204,0,0,0.10);color:var(--red);padding:5px 11px;border-radius:4px;">Vue</span>
+          <span style="font-size:11px;font-weight:500;background:rgba(204,0,0,0.10);color:var(--red);padding:5px 11px;border-radius:4px;">Java</span>
+        </div>
+      </div>
+
+      <!-- AI & ML (row 1, col 2) — distinctive violet accent -->
+      <div class="bento-card card-hover reveal d1" style="background:linear-gradient(135deg,#ffffff 0%,#faf7ff 55%,#f4ecff 100%);border:1px solid rgba(124,58,237,0.22);border-radius:10px;padding:28px;position:relative;overflow:hidden;">
+        <div aria-hidden="true" style="position:absolute;top:-30px;right:-30px;width:140px;height:140px;background:radial-gradient(circle,rgba(124,58,237,0.14),transparent 70%);pointer-events:none;"></div>
+        <div style="width:40px;height:40px;background:rgba(124,58,237,0.12);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative;z-index:1;">
+          <i data-lucide="sparkles" style="width:20px;height:20px;color:#7C3AED;"></i>
+        </div>
+        <span style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#7C3AED;background:rgba(124,58,237,0.10);padding:3px 8px;border-radius:999px;margin-bottom:10px;position:relative;z-index:1;">Intelligence Layer</span>
+        <h3 style="font-size:1rem;font-weight:600;color:var(--navy);margin:0 0 6px;position:relative;z-index:1;">AI &amp; Machine Learning</h3>
+        <p style="font-size:13px;color:var(--slate);margin:0 0 14px;line-height:1.55;position:relative;z-index:1;" data-en="Smart systems that learn, adapt, and deliver measurable outcomes — powered by Claude, Gemini, and open-source models." data-ms="Sistem pintar yang belajar, menyesuai dan menyampaikan hasil terukur — dikuasakan Claude, Gemini dan model sumber terbuka.">Sistem pintar yang belajar, menyesuai dan menyampaikan hasil terukur — dikuasakan Claude, Gemini dan model sumber terbuka.</p>
+        <div class="bento-tags" style="display:flex;flex-wrap:wrap;gap:5px;position:relative;z-index:1;">
+          <span style="font-size:10px;font-weight:600;background:rgba(124,58,237,0.12);color:#6D28D9;padding:3px 8px;border-radius:3px;">Claude</span>
+          <span style="font-size:10px;font-weight:500;background:rgba(124,58,237,0.08);color:#6D28D9;padding:3px 8px;border-radius:3px;">Gemini</span>
+          <span style="font-size:10px;font-weight:500;background:rgba(124,58,237,0.08);color:#6D28D9;padding:3px 8px;border-radius:3px;">Vertex AI</span>
+          <span style="font-size:10px;font-weight:500;background:rgba(124,58,237,0.08);color:#6D28D9;padding:3px 8px;border-radius:3px;">RAG</span>
+        </div>
+      </div>
+
+      <!-- IT Security (row 1, col 3) -->
+      <div class="bento-card card-hover reveal d2" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:28px;">
+        <div style="width:40px;height:40px;background:var(--off-white);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <i data-lucide="shield-check" style="width:20px;height:20px;color:var(--navy);"></i>
+        </div>
+        <h3 style="font-size:1rem;font-weight:600;color:var(--navy);margin:0 0 6px;">IT Security</h3>
+        <p style="font-size:13px;color:var(--slate);margin:0 0 14px;line-height:1.55;">Operasi keselamatan hujung-ke-hujung selaras piawaian ISMS kebangsaan.</p>
+        <div class="bento-tags" style="display:flex;flex-wrap:wrap;gap:5px;">
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">SIEM</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">EDR</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">ISMS</span>
+        </div>
+      </div>
+
+      <!-- QA & Testing (row 2, col 2) -->
+      <div class="bento-card card-hover reveal d1" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:28px;">
+        <div style="width:40px;height:40px;background:var(--off-white);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <i data-lucide="check-circle-2" style="width:20px;height:20px;color:var(--navy);"></i>
+        </div>
+        <h3 style="font-size:1rem;font-weight:600;color:var(--navy);margin:0 0 6px;">QA &amp; Testing</h3>
+        <p style="font-size:13px;color:var(--slate);margin:0 0 14px;line-height:1.55;">Protokol ujian yang ketat memastikan setiap sistem bersedia untuk pelaksanaan nasional.</p>
+        <div class="bento-tags" style="display:flex;flex-wrap:wrap;gap:5px;">
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">SIT</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">UAT</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">Performance</span>
+        </div>
+      </div>
+
+      <!-- Business Applications (row 2, col 3) -->
+      <div class="bento-card card-hover reveal d2" style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:28px;">
+        <div style="width:40px;height:40px;background:var(--off-white);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <i data-lucide="briefcase" style="width:20px;height:20px;color:var(--navy);"></i>
+        </div>
+        <h3 style="font-size:1rem;font-weight:600;color:var(--navy);margin:0 0 6px;">Business Applications</h3>
+        <p style="font-size:13px;color:var(--slate);margin:0 0 14px;line-height:1.55;">Sistem aliran kerja korporat yang memperkemas operasi kementerian dan mengurangkan proses manual.</p>
+        <div class="bento-tags" style="display:flex;flex-wrap:wrap;gap:5px;">
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">CRM</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">ERP</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">Workflow</span>
+        </div>
+      </div>
+
+      <!-- Data Analytics — sits under QA & Business Applications (row 3, cols 2-3) -->
+      <div class="bento-card card-hover reveal d3" style="grid-column:2 / 4;grid-row:3;background:linear-gradient(95deg,#fff 0%,#fafbfd 100%);border:1px solid var(--border);border-radius:10px;padding:28px 32px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+        <div style="width:44px;height:44px;background:var(--off-white);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <i data-lucide="bar-chart-2" style="width:22px;height:22px;color:var(--navy);"></i>
+        </div>
+        <div style="flex:1;min-width:240px;">
+          <h3 style="font-size:1.0625rem;font-weight:600;color:var(--navy);margin:0 0 4px;">Data Analytics &amp; Business Intelligence</h3>
+          <p style="font-size:13px;color:var(--slate);margin:0;line-height:1.55;">Dashboard berdasarkan data yang membolehkan keputusan dasar berasaskan bukti untuk kementerian.</p>
+        </div>
+        <div class="bento-tags" style="display:flex;flex-wrap:wrap;gap:5px;">
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">Power BI</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">Tableau</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">Python</span>
+          <span style="font-size:10px;font-weight:500;background:var(--off-white);color:var(--slate);padding:3px 8px;border-radius:3px;">SQL</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOUR PILLARS
+══════════════════════════════════════════════════════ -->
+<section style="padding:112px 0;background:var(--off-white);">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
+
+    <div class="reveal" style="margin-bottom:56px;">
+      <p class="eyebrow" style="margin-bottom:12px;" data-en="Core Strengths" data-ms="Kekuatan Utama">Kekuatan Utama</p>
+      <h2 style="font-size:2.25rem;font-weight:300;color:var(--navy);letter-spacing:-0.64px;margin:0 0 12px;" data-en="Six Pillars of Strength" data-ms="Enam Tonggak Kekuatan">Enam Tonggak Kekuatan</h2>
+      <p style="font-size:1.0625rem;font-weight:300;color:var(--slate);max-width:540px;line-height:1.65;margin:0;" data-en="Why ministries keep choosing us since July 2002 — six foundations, zero compromises." data-ms="Kenapa kementerian terus memilih kami sejak Julai 2002 — enam asas yang tidak berkompromi.">Kenapa kementerian terus memilih kami sejak Julai 2002 — enam asas yang tidak berkompromi.</p>
+    </div>
+
+    <div class="pillars-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+
+      <!-- Pillar 1: Financial Stability -->
+      <div class="card-hover reveal" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:28px;">
+        <div style="font-size:2.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:6px;">1</div>
+        <p class="eyebrow" style="margin-bottom:10px;">Kestabilan Kewangan</p>
+        <h3 style="font-size:1.0625rem;font-weight:600;color:var(--navy);margin:0 0 10px;line-height:1.3;">Kukuh, Mampan,<br>Tanpa Gangguan</h3>
+        <p style="font-size:13px;color:var(--slate);line-height:1.65;margin:0;">Modal berbayar RM5 juta. Projek bermula serta-merta sebaik Surat Tawaran diterima — tiada menunggu bayaran mobilisasi.</p>
+      </div>
+
+      <!-- Pillar 2: 100% Project Control -->
+      <div class="card-hover reveal d1" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--black);border-radius:8px;padding:28px;">
+        <div style="font-size:2.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:6px;">2</div>
+        <p style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--black);margin-bottom:10px;">Kawalan Projek 100%</p>
+        <h3 style="font-size:1.0625rem;font-weight:600;color:var(--navy);margin:0 0 10px;line-height:1.3;">Tiada<br>Sub-Kontrak</h3>
+        <p style="font-size:13px;color:var(--slate);line-height:1.65;margin:0;">Setiap baris kod, setiap milestone dihasilkan oleh pasukan dalaman. Tiada perantara, tiada alasan.</p>
+      </div>
+
+      <!-- Pillar 3: 24 Years Experience -->
+      <div class="card-hover reveal d2" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:28px;">
+        <div style="font-size:2.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:6px;">3</div>
+        <p class="eyebrow" style="margin-bottom:10px;">24 Tahun Pengalaman</p>
+        <h3 style="font-size:1.0625rem;font-weight:600;color:var(--navy);margin:0 0 10px;line-height:1.3;">Sejak<br>Julai 2002</h3>
+        <p style="font-size:13px;color:var(--slate);line-height:1.65;margin:0;">Batik infrastruktur digital berskala nasional merentasi MOF, KDN, KKM, KLN, MITI, JAKIM dan agensi-agensi lain.</p>
+      </div>
+
+      <!-- Pillar 4: Local + International Mix -->
+      <div class="card-hover reveal" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--black);border-radius:8px;padding:28px;">
+        <div style="font-size:2.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:6px;">4</div>
+        <p style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--black);margin-bottom:10px;">Bakat Campuran</p>
+        <h3 style="font-size:1.0625rem;font-weight:600;color:var(--navy);margin:0 0 10px;line-height:1.3;">85% Tempatan<br>15% Antarabangsa</h3>
+        <p style="font-size:13px;color:var(--slate);line-height:1.65;margin:0;">Pakar Malaysia sebagai teras, disokong pakar antarabangsa untuk teknologi frontier — gabungan terbaik kedua-dua dunia.</p>
+      </div>
+
+      <!-- Pillar 5: Government-Grade Compliance -->
+      <div class="card-hover reveal d1" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--red);border-radius:8px;padding:28px;">
+        <div style="font-size:2.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:6px;">5</div>
+        <p class="eyebrow" style="margin-bottom:10px;">Patuh Piawaian</p>
+        <h3 style="font-size:1.0625rem;font-weight:600;color:var(--navy);margin:0 0 10px;line-height:1.3;">Gred<br>Kerajaan Penuh</h3>
+        <p style="font-size:13px;color:var(--slate);line-height:1.65;margin:0;">PPrISA, ISO 27001, MyMRA — setiap serahan menepati piawaian Jabatan Digital Negara tanpa kompromi.</p>
+      </div>
+
+      <!-- Pillar 6: Scalable Architecture -->
+      <div class="card-hover reveal d2" style="background:#fff;border:1px solid var(--border);border-top:3px solid var(--black);border-radius:8px;padding:28px;">
+        <div style="font-size:2.5rem;font-weight:700;color:var(--red);line-height:1;margin-bottom:6px;">6</div>
+        <p style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--black);margin-bottom:10px;">Senibina Boleh Skala</p>
+        <h3 style="font-size:1.0625rem;font-weight:600;color:var(--navy);margin:0 0 10px;line-height:1.3;">Siap untuk<br>Jutaan Transaksi</h3>
+        <p style="font-size:13px;color:var(--slate);line-height:1.65;margin:0;">Senibina direka untuk skala nasional — terbukti pada MySToDS (RM8B kastam), IRIS (1.3J permohonan), SPPIP (4.9J pelajar).</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     DELIVERY PROCESS — 5 Steps
+══════════════════════════════════════════════════════ -->
+<section id="process" style="padding:96px 0;background:#fff;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;">
+
+    <div class="reveal" style="margin-bottom:60px;">
+      <p class="eyebrow" style="margin-bottom:12px;" data-en="How We Work" data-ms="Cara Kami Bekerja">Cara Kami Bekerja</p>
+      <h2 style="font-size:2.25rem;font-weight:300;color:var(--navy);letter-spacing:-0.64px;margin:0 0 12px;" data-en="How We Deliver" data-ms="Bagaimana Kami Sampaikan">Bagaimana Kami Sampaikan</h2>
+      <p style="font-size:1.0625rem;font-weight:300;color:var(--slate);max-width:540px;line-height:1.65;margin:0;" data-en="Five steps, one commitment, zero surprises. Refined over 24 years." data-ms="Lima langkah, satu komitmen, sifar kejutan. Diasah selama 24 tahun.">Lima langkah, satu komitmen, sifar kejutan. Diasah selama 24 tahun.</p>
+    </div>
+
+    <div class="process-flow reveal d1" style="display:flex;align-items:flex-start;gap:0;">
+
+      <!-- Step 1 -->
+      <div class="process-step" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:24px;">
+          <div class="process-circle" style="width:52px;height:52px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+            <span style="color:#fff;font-size:18px;font-weight:600;">1</span>
+          </div>
+          <div class="process-connector" style="position:absolute;left:calc(50% + 26px);right:-50%;height:1px;background:var(--border);top:26px;"></div>
+        </div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--navy);margin:0 0 8px;">Discovery</h4>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:0;">Kajian BRS, SRS, SDS bersama pengguna sebenar</p>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="process-step" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:24px;">
+          <div class="process-circle" style="width:52px;height:52px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+            <span style="color:#fff;font-size:18px;font-weight:600;">2</span>
+          </div>
+          <div class="process-connector" style="position:absolute;left:calc(50% + 26px);right:-50%;height:1px;background:var(--border);top:26px;"></div>
+        </div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--navy);margin:0 0 8px;">Design</h4>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:0;">Senibina, prototaip, ERD, UI mockup</p>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="process-step" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:24px;">
+          <div class="process-circle" style="width:52px;height:52px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+            <span style="color:#fff;font-size:18px;font-weight:600;">3</span>
+          </div>
+          <div class="process-connector" style="position:absolute;left:calc(50% + 26px);right:-50%;height:1px;background:var(--border);top:26px;"></div>
+        </div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--navy);margin:0 0 8px;">Build</h4>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:0;">Pembangunan agile, sprint dua mingguan</p>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="process-step" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:24px;">
+          <div class="process-circle" style="width:52px;height:52px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+            <span style="color:#fff;font-size:18px;font-weight:600;">4</span>
+          </div>
+          <div class="process-connector" style="position:absolute;left:calc(50% + 26px);right:-50%;height:1px;background:var(--border);top:26px;"></div>
+        </div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--navy);margin:0 0 8px;">Test</h4>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:0;">SIT, UAT, PAT, FAT, SPA, PST</p>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="process-step" style="flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px;">
+        <div style="position:relative;display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:24px;">
+          <div class="process-circle" style="width:52px;height:52px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+            <span style="color:#fff;font-size:18px;font-weight:600;">5</span>
+          </div>
+        </div>
+        <h4 style="font-size:15px;font-weight:600;color:var(--navy);margin:0 0 8px;">Sustain</h4>
+        <p style="font-size:12px;color:var(--slate);line-height:1.6;margin:0;">Latihan, go-live, jaminan, sokongan berterusan</p>
+      </div>
+
+    </div>
+
+    <!-- Commitment badges -->
+    <div class="reveal d2" style="margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="padding:20px 24px;border:1px solid var(--border);border-left:3px solid var(--red);border-radius:0 6px 6px 0;background:#fff;">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px;">Patuh PPrISA</div>
+        <div style="font-size:12px;color:var(--slate);line-height:1.55;">Setiap dokumen, fasa, dan serahan menepati piawaian Jabatan Digital Negara.</div>
+      </div>
+      <div style="padding:20px 24px;border:1px solid var(--border);border-left:3px solid var(--red);border-radius:0 6px 6px 0;background:#fff;">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px;">Sprint Dua Mingguan</div>
+        <div style="font-size:12px;color:var(--slate);line-height:1.55;">Pengguna melihat kemajuan setiap dua minggu — bukan menunggu enam bulan.</div>
+      </div>
+      <div style="padding:20px 24px;border:1px solid var(--border);border-left:3px solid var(--red);border-radius:0 6px 6px 0;background:#fff;">
+        <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:4px;">Tiada Sub-kontrak Teras</div>
+        <div style="font-size:12px;color:var(--slate);line-height:1.55;">Semua kerja teras oleh pasukan dalaman. Tiada perantara, tiada alasan.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CONTACT — Hubungi Kami
+══════════════════════════════════════════════════════ -->
+<section id="contact" class="hero-mesh" style="padding:112px 0;position:relative;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;position:relative;z-index:1;">
+
+    <div class="contact-grid" style="display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:start;">
+
+      <!-- Left: Intro + info -->
+      <div class="reveal">
+        <p class="eyebrow" style="margin-bottom:14px;" data-en="Let's Talk" data-ms="Mari Berbual">Mari Berbual</p>
+        <h2 style="font-size:2.5rem;font-weight:300;color:var(--navy);letter-spacing:-0.72px;line-height:1.1;margin:0 0 20px;" data-en="Hubungi Kami" data-ms="Hubungi Kami">Hubungi Kami</h2>
+        <p style="font-size:1.0625rem;font-weight:300;color:var(--slate);line-height:1.7;margin:0 0 36px;max-width:460px;" data-en="Whether you're a ministry exploring digital transformation or a partner looking to collaborate — our team in Kuala Lumpur is ready to listen." data-ms="Sama ada anda sebuah kementerian yang meneroka transformasi digital atau rakan kongsi yang ingin bekerjasama — pasukan kami di Kuala Lumpur sedia mendengar.">Sama ada anda sebuah kementerian yang meneroka transformasi digital atau rakan kongsi yang ingin bekerjasama — pasukan kami di Kuala Lumpur sedia mendengar.</p>
+
+        <div style="display:grid;gap:20px;">
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:40px;height:40px;background:#fff;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="mail" style="width:18px;height:18px;color:var(--red);"></i>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--slate);margin-bottom:4px;" data-en="Email" data-ms="E-mel">E-mel</div>
+              <a href="mailto:info@unijaya.com.my" style="font-size:15px;color:var(--navy);text-decoration:none;font-weight:500;">info@unijaya.com.my</a>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:40px;height:40px;background:#fff;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="map-pin" style="width:18px;height:18px;color:var(--red);"></i>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--slate);margin-bottom:4px;" data-en="Office" data-ms="Pejabat">Pejabat</div>
+              <div style="font-size:15px;color:var(--navy);font-weight:500;line-height:1.55;">Kuala Lumpur, Malaysia</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:14px;align-items:flex-start;">
+            <div style="width:40px;height:40px;background:#fff;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="clock" style="width:18px;height:18px;color:var(--red);"></i>
+            </div>
+            <div>
+              <div style="font-size:12px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:var(--slate);margin-bottom:4px;" data-en="Response Time" data-ms="Masa Tindak Balas">Masa Tindak Balas</div>
+              <div style="font-size:15px;color:var(--navy);font-weight:500;line-height:1.55;" data-en="Within 1 working day" data-ms="Dalam 1 hari bekerja">Dalam 1 hari bekerja</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="reveal d1 stripe-shadow" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:36px;">
+        <form id="contact-form" action="mailto:info@unijaya.com.my" method="post" enctype="text/plain" novalidate>
+          <div class="contact-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+            <div>
+              <label class="form-label" for="cf-name" data-en="Full Name *" data-ms="Nama Penuh *">Nama Penuh *</label>
+              <input type="text" id="cf-name" name="name" class="form-input" required
+                data-en-placeholder="Your full name"
+                data-ms-placeholder="Nama penuh anda"
+                placeholder="Nama penuh anda">
+            </div>
+            <div>
+              <label class="form-label" for="cf-email" data-en="Email *" data-ms="E-mel *">E-mel *</label>
+              <input type="email" id="cf-email" name="email" class="form-input" required
+                data-en-placeholder="you@agency.gov.my"
+                data-ms-placeholder="anda@agensi.gov.my"
+                placeholder="anda@agensi.gov.my">
+            </div>
+          </div>
+
+          <div class="contact-form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+            <div>
+              <label class="form-label" for="cf-phone" data-en="Phone" data-ms="Telefon">Telefon</label>
+              <input type="tel" id="cf-phone" name="phone" class="form-input"
+                data-en-placeholder="+60 …"
+                data-ms-placeholder="+60 …"
+                placeholder="+60 …">
+            </div>
+            <div>
+              <label class="form-label" for="cf-agency" data-en="Ministry / Agency / Company" data-ms="Kementerian / Agensi / Syarikat">Kementerian / Agensi / Syarikat</label>
+              <input type="text" id="cf-agency" name="agency" class="form-input"
+                data-en-placeholder="e.g. Ministry of Finance"
+                data-ms-placeholder="cth. Kementerian Kewangan"
+                placeholder="cth. Kementerian Kewangan">
+            </div>
+          </div>
+
+          <div style="margin-bottom:20px;">
+            <label class="form-label" for="cf-subject" data-en="Subject *" data-ms="Tajuk *">Tajuk *</label>
+            <select id="cf-subject" name="subject" class="form-input" required style="appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22><path fill=%22%2364748D%22 d=%22M6 8L0 0h12z%22/></svg>');background-repeat:no-repeat;background-position:right 14px center;padding-right:36px;">
+              <option value="" disabled selected data-en="Select an enquiry type" data-ms="Pilih jenis pertanyaan">Pilih jenis pertanyaan</option>
+              <option value="new-project" data-en="New project enquiry" data-ms="Pertanyaan projek baru">Pertanyaan projek baru</option>
+              <option value="partnership" data-en="Partnership / Collaboration" data-ms="Perkongsian / Kerjasama">Perkongsian / Kerjasama</option>
+              <option value="support" data-en="Support for existing system" data-ms="Sokongan sistem sedia ada">Sokongan sistem sedia ada</option>
+              <option value="career" data-en="Career enquiry" data-ms="Pertanyaan kerjaya">Pertanyaan kerjaya</option>
+              <option value="other" data-en="Other" data-ms="Lain-lain">Lain-lain</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom:24px;">
+            <label class="form-label" for="cf-message" data-en="Message *" data-ms="Mesej *">Mesej *</label>
+            <textarea id="cf-message" name="message" class="form-textarea" required
+              data-en-placeholder="Tell us about your project, timeline, and any ministry context…"
+              data-ms-placeholder="Ceritakan projek anda, jadual, dan konteks kementerian…"
+              placeholder="Ceritakan projek anda, jadual, dan konteks kementerian…"></textarea>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;">
+            <p style="font-size:12px;color:var(--slate);margin:0;line-height:1.55;max-width:320px;" data-en="By submitting, you agree we may contact you about your enquiry. We respect the Personal Data Protection Act 2010." data-ms="Dengan menghantar, anda bersetuju kami boleh menghubungi anda berkenaan pertanyaan ini. Kami mematuhi Akta Perlindungan Data Peribadi 2010.">Dengan menghantar, anda bersetuju kami boleh menghubungi anda berkenaan pertanyaan ini. Kami mematuhi Akta Perlindungan Data Peribadi 2010.</p>
+            <button type="submit" class="btn-primary" style="padding:12px 28px;" data-en="Send Message &rarr;" data-ms="Hantar Mesej &rarr;">Hantar Mesej &rarr;</button>
+          </div>
+
+          <p id="cf-status" role="status" aria-live="polite" style="display:none;margin:18px 0 0;font-size:13px;font-weight:500;padding:12px 14px;border-radius:6px;"></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════ -->
+<footer style="background:#000;">
+
+  <!-- Google Map -->
+  <div style="width:100%;height:360px;line-height:0;">
+    <iframe
+      src="https://www.google.com/maps?q=D-6-8,+Megan+Avenue+1,+189+Jalan+Tun+Razak,+Hampshire+Park,+50450+Kuala+Lumpur&amp;output=embed"
+      style="width:100%;height:100%;border:0;"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Unijaya Resources location"></iframe>
+  </div>
+
+  <!-- Contact band -->
+  <div style="position:relative;background:#0a0a0a;background-image:radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);background-size:22px 22px;padding:56px 24px;overflow:hidden;">
+
+    <div class="footer-contact-grid" style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:28px;color:#fff;">
+
+      <!-- Address -->
+      <div style="text-align:center;font-size:14px;font-weight:300;line-height:1.85;color:rgba(255,255,255,0.92);letter-spacing:0.01em;">
+        D-6-8, Megan Avenue 1, 189, Jalan Tun<br>
+        Razak, Hampshire Park, 50450 Kuala<br>
+        Lumpur
+      </div>
+
+      <div class="footer-divider" style="width:1px;height:64px;background:linear-gradient(to bottom, transparent, rgba(204,0,0,0.7), transparent);"></div>
+
+      <!-- Email -->
+      <div style="text-align:center;">
+        <div style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1.5px solid rgba(255,255,255,0.85);border-radius:50%;margin-bottom:14px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        </div>
+        <div style="font-size:15px;font-weight:400;color:#fff;margin-bottom:6px;letter-spacing:0.01em;">
+          <a href="mailto:info@unijaya.com" style="color:#fff;text-decoration:none;">info@unijaya.com</a>
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;">Email Kami</div>
+      </div>
+
+      <div class="footer-divider" style="width:1px;height:64px;background:linear-gradient(to bottom, transparent, rgba(204,0,0,0.7), transparent);"></div>
+
+      <!-- Phone -->
+      <div style="text-align:center;">
+        <div style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1.5px solid rgba(255,255,255,0.85);border-radius:50%;margin-bottom:14px;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.58l2.2-2.21c.28-.27.36-.66.25-1.01A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1c0 9.39 7.61 17 17 17a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg>
+        </div>
+        <div style="font-size:15px;font-weight:400;color:#fff;letter-spacing:0.01em;line-height:1.6;margin-bottom:6px;">
+          03-2166 6558<br>
+          03-2166 6557 (fax)
+        </div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;">Nombor Telefon</div>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div style="max-width:1100px;margin:48px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);margin:0;letter-spacing:0.02em;">&copy; 2026 Unijaya Resources Sdn Bhd. All rights reserved.</p>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);margin:0;letter-spacing:0.02em;">Sejak Julai 2002 &middot; Kuala Lumpur, Malaysia</p>
+    </div>
+
+  </div>
+
+  <style>
+    @media (max-width: 900px) {
+      .footer-contact-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+      }
+      .footer-contact-grid .footer-divider {
+        width: 80px !important;
+        height: 1px !important;
+        background: linear-gradient(to right, transparent, rgba(204,0,0,0.7), transparent) !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+<script>
+  // 1. Lucide icons
+  lucide.createIcons();
+
+  // 2. Mobile nav hamburger visibility
+  const navToggle = document.getElementById('nav-toggle');
+  if (navToggle) {
+    navToggle.style.display = 'block';
+  }
+
+  // 3. Mobile nav toggle
+  document.getElementById('nav-toggle')?.addEventListener('click', () => {
+    const menu = document.getElementById('nav-menu');
+    if (menu) menu.classList.toggle('hidden');
+  });
+
+  // 3a. Language toggle (EN / BM)
+  const LANG_KEY = 'unijaya-lang';
+  function applyLang(lang) {
+    const other = lang === 'en' ? 'ms' : 'en';
+    document.documentElement.lang = lang === 'en' ? 'en' : 'ms';
+
+    // Text content (entities in attribute values are already decoded by HTML parser)
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      if (el.hasAttribute('data-' + lang + '-html')) return;
+      const val = el.getAttribute('data-' + lang);
+      if (val !== null) el.textContent = val;
+    });
+
+    // HTML content (for headlines with <br> / <span>)
+    document.querySelectorAll('[data-' + lang + '-html]').forEach(el => {
+      const val = el.getAttribute('data-' + lang + '-html');
+      if (val !== null) el.innerHTML = val;
+    });
+
+    // Placeholders
+    document.querySelectorAll('[data-' + lang + '-placeholder]').forEach(el => {
+      const val = el.getAttribute('data-' + lang + '-placeholder');
+      if (val !== null) el.setAttribute('placeholder', val);
+    });
+
+    // Counter suffix swap (data-suffix-en / data-suffix-ms)
+    document.querySelectorAll('[data-suffix-' + lang + ']').forEach(el => {
+      const s = el.getAttribute('data-suffix-' + lang);
+      if (s !== null) el.setAttribute('data-suffix', s);
+      const raw = el.dataset.count;
+      if (raw !== undefined) {
+        const target = parseFloat(raw);
+        const isDecimal = raw.includes('.');
+        const prefix = el.dataset.prefix || '';
+        el.textContent = prefix + (isDecimal ? target.toFixed(1) : Math.floor(target)) + s;
+      }
+    });
+
+    // Toggle button active state
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    // Re-render Lucide in case any data-lang text changed icon-less labels
+    lucide.createIcons();
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  // Init language from storage; default BM
+  let initLang = 'ms';
+  try { initLang = localStorage.getItem(LANG_KEY) || 'ms'; } catch (e) {}
+  if (initLang === 'en') applyLang('en');
+
+  // 3b. Contact form handler
+  const cfForm = document.getElementById('contact-form');
+  if (cfForm) {
+    cfForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('cf-status');
+      const data = {
+        name: cfForm.name.value.trim(),
+        email: cfForm.email.value.trim(),
+        phone: cfForm.phone.value.trim(),
+        agency: cfForm.agency.value.trim(),
+        subject: cfForm.subject.value,
+        message: cfForm.message.value.trim(),
+      };
+      const isEN = document.documentElement.lang === 'en';
+      if (!data.name || !data.email || !data.subject || !data.message) {
+        status.style.display = 'block';
+        status.style.background = 'rgba(204,0,0,0.08)';
+        status.style.color = 'var(--red)';
+        status.style.border = '1px solid rgba(204,0,0,0.2)';
+        status.textContent = isEN
+          ? 'Please fill in all required fields (*).'
+          : 'Sila isi semua ruangan wajib (*).';
+        return;
+      }
+      const body =
+        'Nama: ' + data.name + '\n' +
+        'E-mel: ' + data.email + '\n' +
+        'Telefon: ' + data.phone + '\n' +
+        'Agensi: ' + data.agency + '\n' +
+        'Tajuk: ' + data.subject + '\n\n' +
+        data.message;
+      const mailto = 'mailto:info@unijaya.com.my'
+        + '?subject=' + encodeURIComponent('[Website] ' + data.subject + ' — ' + data.name)
+        + '&body=' + encodeURIComponent(body);
+      window.location.href = mailto;
+
+      status.style.display = 'block';
+      status.style.background = 'rgba(21,190,83,0.12)';
+      status.style.color = '#108c3d';
+      status.style.border = '1px solid rgba(21,190,83,0.3)';
+      status.textContent = isEN
+        ? 'Thanks — your email client has been opened with the message ready. We reply within 1 working day.'
+        : 'Terima kasih — klien e-mel anda telah dibuka dengan mesej siap. Kami akan membalas dalam 1 hari bekerja.';
+    });
+  }
+
+  // 4. Mobile stats card — show on small screens
+  function handleMobileStats() {
+    const mobileStats = document.getElementById('mobile-stats');
+    if (!mobileStats) return;
+    if (window.innerWidth <= 1024) {
+      mobileStats.style.display = 'block';
+    } else {
+      mobileStats.style.display = 'none';
+    }
+  }
+  handleMobileStats();
+  window.addEventListener('resize', handleMobileStats);
+
+  // 5. Enable scroll reveals — mark body so CSS hides reveals initially
+  document.body.classList.add('js-ready');
+
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        revealObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObs.observe(el));
+
+  // 6. Counter animation
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateCounter(el) {
+    const raw = el.dataset.count;
+    const target = parseFloat(raw);
+    const isDecimal = raw.includes('.');
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1600;
+    const startTime = performance.now();
+
+    function update(now) {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutCubic(progress);
+      const current = target * eased;
+      el.textContent = prefix + (isDecimal ? current.toFixed(1) : Math.floor(current)) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+
+  // 7. Nav hide hamburger on desktop
+  function updateNav() {
+    const toggle = document.getElementById('nav-toggle');
+    const links = document.querySelector('.nav-links');
+    if (!toggle || !links) return;
+    if (window.innerWidth <= 640) {
+      toggle.style.display = 'block';
+      links.style.display = 'none';
+    } else {
+      toggle.style.display = 'none';
+      links.style.display = 'flex';
+      document.getElementById('nav-menu')?.classList.add('hidden');
+    }
+  }
+  updateNav();
+  window.addEventListener('resize', updateNav);
+
+  /* ─── Portfolio category filter ─────────────────────── */
+  (function () {
+    const tabs  = document.querySelectorAll('.cat-tab');
+    const cards = document.querySelectorAll('.portfolio-card');
+    if (!tabs.length || !cards.length) return;
+
+    function applyFilter(filter) {
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        card.classList.remove('card-pop');
+        if (match) {
+          card.classList.remove('card-hidden');
+          // retrigger animation
+          // eslint-disable-next-line no-unused-expressions
+          void card.offsetWidth;
+          card.classList.add('card-pop');
+        } else {
+          card.classList.add('card-hidden');
+        }
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-pressed', 'false'));
+        tab.setAttribute('aria-pressed', 'true');
+        applyFilter(tab.dataset.filter);
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
